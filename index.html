@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Construction Physics Lab — Phòng Thí Nghiệm Vật Lý &amp; Cơ Học Xây Dựng Ảo</title>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="select-none">
+  <!-- Icon sprite (stroke icons, currentColor) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" class="ic-fill"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" class="ic-fill"/><rect x="14" y="4.5" width="4" height="15" rx="1" class="ic-fill"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="M5 5v14l10-7z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 5v14L9 12z"/><path d="M5 5v14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.5L4.4 19a1.5 1.5 0 0 0 1.3 2.2h12.6a1.5 1.5 0 0 0 1.3-2.2L14 9.5V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 8h6"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="m7.5 12.5 2 2M10.5 9.5l1.5 1.5M13.5 6.5l2 2"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13"/><path d="M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.5 4v16"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M14.5 4v16"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5c4.7 0 8.5 3.8 8.5 8.5"/><path d="M12 20.5c-4.7 0-8.5-3.8-8.5-8.5"/><path d="m18 9.5 2.5 2.5 2-2.5M6 14.5 3.5 12l-2 2.5"/></symbol>
+    <symbol id="i-sg" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9.5 7v10M12 7v10M14.5 7v10"/></symbol>
+    <symbol id="i-lvdt" viewBox="0 0 24 24"><path d="M3 12h13"/><rect x="16" y="9" width="5" height="6" rx="1"/><path d="M6 9v6M9.5 10v4M13 9v6"/></symbol>
+    <symbol id="i-jack" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="9" rx="1.5"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-support" viewBox="0 0 24 24"><path d="M12 5 5 17h14z"/><path d="M3.5 20.5h17"/></symbol>
+    <symbol id="i-frp" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 7l4 10M11 7l4 10M15 7l4 10"/></symbol>
+    <symbol id="i-crack" viewBox="0 0 24 24"><path d="M13 2.5 9.5 9l4.5 3-3.5 5.5L12 21.5"/><path d="M14 12l3.5 1.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16"/><path d="M9 6.5V4h6v2.5"/><path d="M6.5 6.5 7.5 20h9l1-13.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.5 8.5A2 2 0 0 1 5.5 6.5h2l1.5-2h6l1.5 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 16v5.5"/><path d="M8.5 3h7l-1 6.5L18 13H6l3.5-3.5z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 4 3.5 2.5-2 4 3.5"/></symbol>
+    <symbol id="i-csv" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h7M12 11v8"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5v12"/><path d="m7 10.5 5 5 5-5"/><path d="M4.5 20.5h15"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.5v-12"/><path d="m7 8.5 5-5 5 5"/><path d="M4.5 20.5h15"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M6.5 19.5V9l5.5-4.5L17.5 9v10.5"/><path d="M10 19.5v-5h4v5"/></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- ================================================================ HEADER (52px) -->
+    <header class="hdr">
+      <div class="hdr-left">
+        <div class="logo"><svg class="ic" style="width:16px;height:16px"><use href="#i-logo"/></svg></div>
+        <div class="brand">
+          <span class="brand-name">Virtual Construction Physics Lab</span>
+          <span id="labCountBadge" class="brand-sub">10 nhóm nghiên cứu</span>
+        </div>
+        <span class="vsep hidden xl:block"></span>
+        <label for="expSelect" class="sr-only">Phòng thí nghiệm</label>
+        <select id="expSelect" class="select flex-1 max-w-[340px]" title="Chọn phòng thí nghiệm">
+          <!-- Built from LAB_GROUPS at startup (10 research groups + free room) -->
+        </select>
+      </div>
+
+      <!-- Playback pill -->
+      <div class="pillbar" role="toolbar" aria-label="Điều khiển mô phỏng">
+        <button id="btnRun" class="btn btn-primary" data-tip="Chạy mô phỏng" data-tip-pos="bottom"><svg class="ic"><use href="#i-play"/></svg><span>Chạy</span></button>
+        <button id="btnPause" class="btn btn-icon" data-tip="Tạm dừng  (Space)" data-tip-pos="bottom" aria-label="Tạm dừng"><svg class="ic"><use href="#i-pause"/></svg></button>
+        <button id="btnStep" class="btn btn-icon" data-tip="Tiến 1 bước  (→)" data-tip-pos="bottom" aria-label="Tiến 1 bước"><svg class="ic"><use href="#i-step"/></svg></button>
+        <button id="btnReset" class="btn btn-icon" data-tip="Đặt lại từ đầu" data-tip-pos="bottom" aria-label="Đặt lại"><svg class="ic"><use href="#i-reset"/></svg></button>
+        <span class="sep"></span>
+        <button data-speed="0.25" class="speed-btn btn" aria-label="Tốc độ 0.25x">¼×</button>
+        <button data-speed="0.5" class="speed-btn btn" aria-label="Tốc độ 0.5x">½×</button>
+        <button data-speed="1" class="speed-btn btn is-active" aria-label="Tốc độ 1x">1×</button>
+        <button data-speed="2" class="speed-btn btn" aria-label="Tốc độ 2x">2×</button>
+        <button data-speed="5" class="speed-btn btn" aria-label="Tốc độ 5x">5×</button>
+      </div>
+
+      <div class="hdr-right">
+        <div class="hdr-tools flex items-center gap-0.5">
+          <button id="btnMaterials" class="btn" data-tip="Thư viện vật liệu (TCVN / EN / ASTM)" data-tip-pos="bottom"><svg class="ic"><use href="#i-layers"/></svg><span class="lbl">Vật liệu</span></button>
+          <button id="btnResearch" class="btn" data-tip="Quét tham số • Monte Carlo • Hiệu chỉnh" data-tip-pos="bottom"><svg class="ic"><use href="#i-flask"/></svg><span class="lbl">Nghiên cứu</span></button>
+          <button id="btnNotebook" class="btn" data-tip="Sổ thí nghiệm • Báo cáo PDF / LaTeX" data-tip-pos="bottom"><svg class="ic"><use href="#i-book"/></svg><span class="lbl">Sổ TN</span></button>
+          <button id="btnCodes" class="btn" data-tip="Kiểm tra TCVN 5574 / EC2 / ACI 318" data-tip-pos="bottom"><svg class="ic"><use href="#i-ruler"/></svg><span class="lbl">Tiêu chuẩn</span></button>
+          <button id="btnBench" class="btn" data-tip="Dữ liệu chuẩn & thí nghiệm công bố" data-tip-pos="bottom"><svg class="ic"><use href="#i-db"/></svg><span class="lbl">Dữ liệu</span></button>
+        </div>
+        <span class="vsep"></span>
+        <details class="menu" id="projectMenu">
+          <summary class="btn btn-outline"><svg class="ic"><use href="#i-folder"/></svg><span>Dự án</span><svg class="ic" style="width:12px;height:12px"><use href="#i-chev"/></svg></summary>
+          <div class="menu-pop" role="menu">
+            <div class="menu-label eyebrow">Tiêu chuẩn tham chiếu</div>
+            <div class="px-2.5 pb-2">
+              <select id="standardSelect" class="select w-full">
+                <option value="TCVN">TCVN</option>
+                <option value="ASTM">ASTM</option>
+                <option value="Eurocode">Eurocode</option>
+              </select>
+            </div>
+            <div class="menu-sep"></div>
+            <button id="btnExportProject" class="menu-item" role="menuitem"><svg class="ic"><use href="#i-box"/></svg><span>Xuất dự án<small>Mọi phòng lab, mã robot, thiết bị 3D, đường so sánh</small></span></button>
+            <button id="btnImportProject" class="menu-item" role="menuitem"><svg class="ic"><use href="#i-up"/></svg><span>Nạp dự án<small>Tệp .vcpl.json đã lưu</small></span></button>
+            <div class="menu-sep"></div>
+            <button id="btnExportJson" class="menu-item" role="menuitem"><svg class="ic"><use href="#i-code"/></svg><span>Xuất JSON bài hiện tại</span></button>
+            <button id="btnExportReport" class="menu-item" role="menuitem"><svg class="ic"><use href="#i-doc"/></svg><span>Báo cáo nhanh</span></button>
+            <div class="menu-sep"></div>
+            <button id="btnDownloadApp" class="menu-item" role="menuitem"><svg class="ic"><use href="#i-down"/></svg><span>Tải ứng dụng (.html)<small>Bản độc lập chạy offline</small></span></button>
+          </div>
+        </details>
+        <input type="file" id="importProjectInput" accept=".json" class="hidden" />
+      </div>
+    </header>
+
+    <!-- ================================================================ WORKSPACE -->
+    <main class="workspace" id="workspace">
+
+      <!-- LEFT: configuration -->
+      <section class="panel panel-left" aria-label="Cấu hình thí nghiệm">
+        <div class="panel-hd">
+          <div class="min-w-0 collapse-hide">
+            <div class="panel-title">Cấu hình thí nghiệm</div>
+            <p id="expSubtitle" class="panel-sub"></p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btnApplyDefault" class="btn btn-sm collapse-hide" data-tip="Khôi phục thông số mặc định" data-tip-pos="bottom">Mặc định</button>
+            <button class="btn btn-sm btn-icon collapse-toggle" data-collapse="left" data-tip="Thu gọn / mở rộng" data-tip-pos="bottom" aria-label="Thu gọn cột cấu hình"><svg class="ic"><use href="#i-left"/></svg></button>
+          </div>
+        </div>
+        <span class="rail-label">Cấu hình</span>
+
+        <div class="tabs collapse-hide" role="tablist">
+          <button id="tabParamsBtn" class="tab is-active" role="tab" data-tab="params">Mẫu &amp; Vật liệu</button>
+          <button id="tabSensorsBtn" class="tab" role="tab" data-tab="sensors">Cảm biến &amp; Tải</button>
+          <button id="tabJsonBtn" class="tab" role="tab" data-tab="json">Mã JSON</button>
+        </div>
+
+        <!-- Tab 1: specimen & material parameters -->
+        <div id="paramsTabView" class="collapse-hide flex-1 flex flex-col min-h-0 overflow-y-auto">
+          <div id="credBox" class="px-3 pt-3"></div>
+          <div id="inspectorBody" class="p-3 space-y-2"></div>
+        </div>
+
+        <!-- Tab 2: virtual sensors & loading -->
+        <div id="sensorsTabView" class="collapse-hide hidden flex-1 flex flex-col min-h-0 overflow-y-auto p-3 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="eyebrow">Cảm biến ảo trên mẫu</span>
+              <span class="text-[10.5px] text-slate-500">hiển thị trên 3D</span>
+            </div>
+            <div id="sensorToggles" class="grid grid-cols-1 gap-1.5 text-xs"></div>
+          </div>
+          <div class="card p-3 text-[11.5px] text-slate-400 leading-relaxed">
+            <div class="eyebrow mb-1.5">Lắp thiết bị trên mẫu 3D</div>
+            Chọn dụng cụ ở thanh dưới khung 3D rồi nhấp lên bề mặt mẫu: <span class="text-slate-200">SG, LVDT</span> thêm kênh đo,
+            <span class="text-slate-200">kích phụ, gối tựa, FRP</span> đổi điều kiện tải và gia cường, <span class="text-slate-200">khuyết tật</span> tạo vết nứt chủ động.
+            Thiết bị tự lắp xuất hiện trong bảng giá trị cảm biến bên phải.
+          </div>
+        </div>
+
+        <!-- Tab 3: live JSON -->
+        <div id="jsonTabView" class="collapse-hide hidden flex-1 flex flex-col p-3 gap-2 min-h-0">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">Đồng bộ trực tiếp với cấu hình</span>
+            <button id="btnCopyInlineJson" class="btn btn-sm"><svg class="ic" style="width:13px;height:13px"><use href="#i-copy"/></svg>Sao chép</button>
+          </div>
+          <textarea id="inlineJsonEditor" spellcheck="false" class="code select-text flex-1 w-full border border-lab-border rounded-xl p-3 focus:outline-none focus:border-sky-400 resize-none"></textarea>
+          <div id="inlineJsonError" class="hidden text-[11px] text-rose-300 bg-rose-950/40 border border-rose-500/30 rounded-lg px-2.5 py-1.5"></div>
+          <button id="btnApplyInlineJson" class="btn btn-primary w-full">Áp dụng cấu hình từ JSON</button>
+        </div>
+      </section>
+
+      <!-- CENTER: 3D viewport -->
+      <section class="viewport" aria-label="Không gian thí nghiệm 3D / 4D">
+        <canvas id="sim3dCanvas" class="sim-canvas absolute inset-0"></canvas>
+        <div id="sensorOverlayLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <!-- legend -->
+        <div id="canvasLegend" class="float vp-top-left text-[11px] space-y-1"></div>
+
+        <!-- camera & view pill -->
+        <div class="float vp-top-right" role="toolbar" aria-label="Góc nhìn và hiển thị">
+          <button data-cam="iso" class="cam-preset-btn btn btn-sm" data-tip="Góc nhìn isometric" data-tip-pos="bottom">Iso</button>
+          <button data-cam="front" class="cam-preset-btn btn btn-sm" data-tip="Mặt đứng chính diện" data-tip-pos="bottom">Trước</button>
+          <button data-cam="top" class="cam-preset-btn btn btn-sm" data-tip="Mặt bằng từ trên xuống" data-tip-pos="bottom">Trên</button>
+          <button id="btnResetCam" class="btn btn-sm btn-icon" data-tip="Đặt lại camera  (R)" data-tip-pos="bottom" aria-label="Đặt lại camera"><svg class="ic"><use href="#i-target"/></svg></button>
+          <span class="sep"></span>
+          <button id="btnToggleStress" class="btn btn-sm" aria-pressed="false" data-tip="Bản đồ nhiệt ứng suất" data-tip-pos="bottom">Ứng suất</button>
+          <button id="btnToggleWire" class="btn btn-sm" aria-pressed="false" data-tip="Khung dây lưới 3D" data-tip-pos="bottom">Khung dây</button>
+          <button id="btnToggleSection" class="btn btn-sm" aria-pressed="false" data-tip="Mặt cắt: nhìn cốt thép bên trong" data-tip-pos="bottom">Mặt cắt</button>
+          <button id="btnSSAO" class="btn btn-sm" aria-pressed="true" data-tip="Bóng đổ góc khuất (SSAO)" data-tip-pos="bottom">AO</button>
+          <span class="sep"></span>
+          <button id="btnFullscreen" class="btn btn-sm btn-icon" data-tip="Toàn màn hình  (Esc thoát)" data-tip-pos="bottom" aria-label="Toàn màn hình"><svg class="ic"><use href="#i-max"/></svg></button>
+          <button id="btnSnapHD" class="btn btn-sm btn-icon" data-tip="Xuất ảnh 3D 4K" data-tip-pos="bottom" data-tip-align="left" aria-label="Xuất ảnh 4K"><svg class="ic"><use href="#i-cam"/></svg></button>
+        </div>
+
+        <!-- bottom stack: formula, timeline, assembly dock -->
+        <div class="vp-bottom">
+          <div id="mechanicsSummaryBox" class="float formula">
+            <span id="mechanicsFormulaHint" class="truncate text-slate-400 font-mono-num"></span>
+            <span id="peakSummaryBadge" class="shrink-0 font-mono-num text-slate-200"></span>
+          </div>
+
+          <div class="float timeline">
+            <button id="btnStepBack" class="btn btn-sm btn-icon" data-tip="Lùi 1 bước  (←)" aria-label="Lùi 1 bước"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="flex-1 flex flex-col gap-1 min-w-0">
+              <input id="timelineScrubber" type="range" min="0" max="120" value="0" step="1" class="w-full cursor-pointer" aria-label="Tua trục thời gian 4D" />
+              <div class="h-[2px] bg-slate-800 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-sky-400/70 transition-all duration-75" style="width: 0%"></div>
+              </div>
+            </div>
+            <span id="progressText" class="font-mono-num text-[11px] text-slate-200 shrink-0 w-12 text-right">0.0%</span>
+            <span id="stepText" class="font-mono-num text-[11px] text-slate-500 shrink-0">Bước 0/0</span>
+          </div>
+
+          <div id="assemblyToolbar" class="float dock" role="toolbar" aria-label="Lắp ghép thiết bị 3D">
+            <button data-tool="orbit" class="tool-btn is-active" data-tip="Xoay / phóng camera tự do"><svg class="ic"><use href="#i-orbit"/></svg><span class="lbl">Xoay</span></button>
+            <span class="sep"></span>
+            <button data-tool="sg" class="tool-btn" data-tip="Nhấp lên mẫu để dán Strain Gauge"><svg class="ic"><use href="#i-sg"/></svg><span class="lbl">Dán SG</span></button>
+            <button data-tool="lvdt" class="tool-btn" data-tip="Nhấp lên mẫu để gắn LVDT"><svg class="ic"><use href="#i-lvdt"/></svg><span class="lbl">Gắn LVDT</span></button>
+            <button data-tool="jack" class="tool-btn" data-tip="Lắp kích thủy lực gia tải phụ"><svg class="ic"><use href="#i-jack"/></svg><span class="lbl">Kích phụ</span></button>
+            <button data-tool="support" class="tool-btn" data-tip="Lắp gối tựa / chống đỡ"><svg class="ic"><use href="#i-support"/></svg><span class="lbl">Gối tựa</span></button>
+            <button data-tool="frp" class="tool-btn" data-tip="Dán tấm gia cường CFRP"><svg class="ic"><use href="#i-frp"/></svg><span class="lbl">Dán FRP</span></button>
+            <button data-tool="defect" class="tool-btn" data-tip="Tạo vết nứt / lỗ rỗng chủ động"><svg class="ic"><use href="#i-crack"/></svg><span class="lbl">Khuyết tật</span></button>
+            <button data-tool="erase" class="tool-btn" data-tip="Nhấp vào thiết bị đã gắn để tháo"><svg class="ic"><use href="#i-trash"/></svg><span class="lbl">Tháo</span></button>
+            <span class="sep"></span>
+            <span id="mountedCountBadge" class="font-mono-num text-[11px] text-slate-400 px-1.5 shrink-0">Đã lắp: 0</span>
+            <button id="btnClearMounted" class="btn btn-sm" data-tip="Tháo toàn bộ thiết bị tự lắp" data-tip-pos="top">Xóa hết</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: telemetry -->
+      <section class="panel panel-right" aria-label="Dữ liệu đo và biểu đồ">
+        <div class="panel-hd">
+          <button class="btn btn-sm btn-icon collapse-toggle" data-collapse="right" data-tip="Thu gọn / mở rộng" data-tip-pos="bottom" aria-label="Thu gọn cột dữ liệu"><svg class="ic"><use href="#i-right"/></svg></button>
+          <div class="panel-title mr-auto collapse-hide">Dữ liệu đo</div>
+          <span id="phaseBadge" class="badge is-live collapse-hide" aria-live="polite">Chờ khởi động</span>
+        </div>
+        <span class="rail-label">Dữ liệu đo</span>
+
+        <div class="collapse-hide p-3 space-y-3 overflow-y-auto flex-1">
+          <div id="kpiGrid" class="grid grid-cols-2 gap-2"></div>
+
+          <!-- chart -->
+          <div class="card p-3">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span id="chartTitle" class="text-[12px] font-medium text-slate-200 leading-snug">Biểu đồ cơ học</span>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button id="btnPinRun" class="btn btn-sm btn-icon" data-tip="Ghim đường cong để so sánh A/B" data-tip-pos="bottom" aria-label="Ghim so sánh"><svg class="ic"><use href="#i-pin"/></svg></button>
+                <button id="btnClearPins" class="hidden btn btn-sm btn-icon" data-tip="Xóa các đường ghim" data-tip-pos="bottom" aria-label="Xóa ghim"><svg class="ic"><use href="#i-x"/></svg></button>
+                <button id="btnExportPng" class="btn btn-sm btn-icon" data-tip="Xuất PNG" data-tip-pos="bottom" aria-label="Xuất PNG"><svg class="ic"><use href="#i-image"/></svg></button>
+                <button id="btnExportCsv" class="btn btn-sm btn-icon" data-tip="Xuất CSV" data-tip-pos="bottom" data-tip-align="left" aria-label="Xuất CSV"><svg class="ic"><use href="#i-csv"/></svg></button>
+              </div>
+            </div>
+            <div id="pinnedRunsBar" class="hidden mb-2 flex flex-wrap gap-1.5 text-[10.5px] font-mono-num"></div>
+            <span id="chartSecondaryTag" class="hidden"></span>
+            <div class="h-56 w-full relative">
+              <canvas id="chartCanvas" class="sim-canvas cursor-crosshair"></canvas>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-[10.5px] text-slate-500 gap-2">
+              <span class="truncate">Rê chuột đọc tọa độ • nhấp để nhảy tới bước</span>
+              <span id="chartCursorReadout" class="font-mono-num text-slate-300 shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- sensors -->
+          <div class="card px-3 py-2.5">
+            <div class="eyebrow mb-1">Giá trị cảm biến</div>
+            <div id="sensorReadoutsList" class="row-list text-xs"></div>
+          </div>
+
+          <!-- event log -->
+          <div class="card px-3 py-2.5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="eyebrow">Nhật ký sự kiện</span>
+              <span id="logCount" class="text-[10.5px] font-mono-num text-slate-500">0 dòng</span>
+            </div>
+            <div id="eventLog" class="row-list h-32 overflow-y-auto text-[11px] font-mono-num pr-1">
+              <div class="text-slate-500 py-1">Sẵn sàng chạy mô phỏng…</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================ FOOTER -->
+    <footer class="ftr">
+      <span class="truncate">Kết quả từ mô hình vật lý tham khảo — không thay thế chứng nhận hợp chuẩn hay thử nghiệm kiểm định.</span>
+      <span class="keys">
+        <span class="hidden md:inline-flex items-center gap-1.5"><kbd>Space</kbd> chạy/dừng</span>
+        <span class="hidden md:inline-flex items-center gap-1.5"><kbd>←</kbd><kbd>→</kbd> bước</span>
+        <span class="hidden md:inline-flex items-center gap-1.5"><kbd>R</kbd> camera</span>
+        <span id="activeStdBadge" class="font-mono-num text-slate-400">Tham chiếu: TCVN</span>
+      </span>
+    </footer>
+  </div>
+
+  <!-- toast -->
+  <div id="statusNotice" class="toast hidden" role="status">
+    <span id="statusNoticeText"></span>
+    <button id="closeNotice" class="btn btn-sm btn-icon" aria-label="Đóng thông báo"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+</body>
+</html>

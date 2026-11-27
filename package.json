@@ -1,0 +1,28 @@
+{
+  "name": "vcpl",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"core/**/*.test.js\"",
+    "verify": "npm test && node tools/golden.mjs",
+    "golden:update": "node tools/golden.mjs --update",
+    "report": "node tools/validation_report.mjs",
+    "cli": "node cli/vcpl.js"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.7.0",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^3.4.19",
+    "vite": "^5.4.21",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
