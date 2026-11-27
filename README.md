@@ -1,4 +1,16 @@
 # VCPL — Phòng thí nghiệm ảo xây dựng
+Phòng thí nghiệm ảo 3D/4D về cơ học kết cấu, địa kỹ thuật, vật liệu và hệ thống UAV/Robot/Điện tử — chạy hoàn toàn trên trình duyệt, không cần cài đặt máy chủ.
+
+## Chạy ứng dụng ngay
+
+- **Chạy trực tuyến (khuyên dùng):** [Mở VCPL Online](https://nguyennhan181226-art.github.io/construction-physics-lab/) *(bật GitHub Pages trỏ tới `dist/` hoặc file `index.html` ở thư mục gốc)*
+- **Chạy offline trên máy:** Tải tệp `dist/index.html` (hoặc `index.html`) về máy rồi nháy đúp mở bằng Chrome / Edge / Firefox.
+
+### Thao tác nhanh trong 30 giây
+1. **Chọn bài thí nghiệm** ở thanh thả trên cùng bên trái (62 phòng thí nghiệm thuộc 12 nhóm).
+2. **Chỉnh thông số** ở cột trái — với 8 bài hỗ trợ Phần tử hữu hạn (`EXP-02, 03, 07, 12, 15, 36, 40, 51`), kéo tham số **`Mức trung thực`** lên **`2`** để chuyển từ công thức gốc sang giải FE.
+3. Bấm **`Chạy`** (hoặc phím **`Space`**) để mô phỏng; kéo chuột để xoay mô hình 3D; dùng **`←` / `→`** để tua từng bước và **`R`** để đặt lại góc nhìn.
+4. Dùng các nút trên thanh công cụ để mở **Vật liệu**, **Nghiên cứu** (quét tham số, Monte Carlo, Sobol), **Sổ TN** (xuất PDF/LaTeX), **Tiêu chuẩn** (TCVN/EC2/ACI) và **Dữ liệu chuẩn**.
 
 ## Cấu trúc
 
